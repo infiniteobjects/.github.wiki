@@ -37,7 +37,7 @@ Start by following the steps in the previous section to create a new version of 
 - Merge all changes to the `master` branch of `shopify-theme`
 - When merging to `master`, the Deploy [Sandbox|Staging|Development] Actions are run to update the theme on the respective environment
 - Test with the [`io-staging`](https://infiniteobjects.com/?_ab=0&_fd=0&_sc=1&preview_theme_id=81332011097) theme (Admin > Themes > io-staging > Actions > Preview) on the production store
-- When making a new release via Semantic Release, the Deploy Production Action is run
+- When making a new release via Semantic Release, the **Deploy Production** Action is run
 
 
 
