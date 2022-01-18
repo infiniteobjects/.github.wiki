@@ -1,3 +1,20 @@
+## Dependency Tree
+
+```
+                                ┌───────────────┐
+                                │               │
+                        ┌─pr───▶│print-your-own │──────┐
+┌───────────────┐       │       │               │      │       ┌───────────────┐
+│               │       │       └───────────────┘      │       │               │
+│     stack     │───────┼──────────────────────────────┼──pr──▶│ shopify-theme │
+│               │       │       ┌───────────────┐      │       │               │
+└───────────────┘       │       │               │      │       └───────────────┘
+                        └─pr───▶│      ui       │──────┘
+                                │               │
+                                └───────────────┘
+```
+
+
 ## Releasing a new version of a project, repo, or package
 Most repos are set up with GitHub Workflows to cut a new version using Semantic Release.
 - Merge all thoroughly-tested feature branches back to the appropriate parent branch, usually `main`
