@@ -1,10 +1,11 @@
 ## Shopify
 
-| **Environment** | **Link**                    | **Shopify ID**                     |
-|-----------------|-----------------------------|------------------------------------|
-| sandbox         | `sandbox.infiniteobjects.com` | `io-nft.myshopify.com`               |
-| development     | `io-sandbox.myshopify.com`    | `io-sandbox.myshopify.com`           |
+| **Environment** | **Link**                    | **Store ID**                           |
+|-----------------|-----------------------------|----------------------------------------|
+| sandbox         | `io-sandbox.infiniteobjects.com` | `io-sandbox.myshopify.com`        |
 | production      | `infiniteobjects.com`         | `infinite-objects-inc.myshopify.com` |
+
+**NOTE**: Staging environment is just a theme on the production store: https://infiniteobjects.com/?_ab=0&_fd=0&_sc=1&preview_theme_id=81332011097
 
 ## API Endpoints
 
