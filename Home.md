@@ -1,8 +1,7 @@
-## Links
-
-###### IO Public API Documentation
+## API Documentation
+###### IO Public API
 https://infiniteobjects.github.io/api/
 
 
-###### IO Internal API Documentation
+###### IO Internal API
 https://infiniteobjects.github.io/api/internal/
