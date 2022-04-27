@@ -1,19 +1,20 @@
-# Rush 
+# Rush
+
 ## Monorepo Structure
 
-```                                                                                          
-┏━━━━━━━━━━┓          ┌────────────────┐                                                     
-┃  /root   ┃────┬────▶│  /apps         │                                                     
-┗━━━━━━━━━━┛    │     └────────────────┘                                                     
-                │     ┌────────────────┐                                                     
-                ├────▶│  /cli          │                                                     
-                │     └────────────────┘                                                     
-                │     ┏━━━━━━━━━━━━━━━━┓        ┌──────────────────┐                         
-                ├────▶┃  /common       ┃───┬───▶│  /autoinstallers │                         
-                │     ┗━━━━━━━━━━━━━━━━┛   │    └──────────────────┘                         
-                │     ┌────────────────┐   │    ┌──────────────────┐                         
-                ├────▶│  /functions    │   ├───▶│  /changes        │                         
-                │     └────────────────┘   │    └──────────────────┘                         
+```
+┏━━━━━━━━━━┓          ┌────────────────┐
+┃  /root   ┃────┬────▶│  /apps         │
+┗━━━━━━━━━━┛    │     └────────────────┘
+                │     ┌────────────────┐
+                ├────▶│  /cli          │
+                │     └────────────────┘
+                │     ┏━━━━━━━━━━━━━━━━┓        ┌──────────────────┐
+                ├────▶┃  /common       ┃───┬───▶│  /autoinstallers │
+                │     ┗━━━━━━━━━━━━━━━━┛   │    └──────────────────┘
+                │     ┌────────────────┐   │    ┌──────────────────┐
+                ├────▶│  /functions    │   ├───▶│  /changes        │
+                │     └────────────────┘   │    └──────────────────┘
                 │     ┌────────────────┐   │    ┏━━━━━━━━━━━━━━━━━━┓       ┌────────────────┐
                 ├────▶│  /libraries    │   ├───▶┃  /config         ┃───┬──▶│  /firebase     │
                 │     └────────────────┘   │    ┗━━━━━━━━━━━━━━━━━━┛   │   └────────────────┘
@@ -23,41 +24,39 @@
                 │     ┌────────────────┐   │    ┌──────────────────┐   │   ┏━━━━━━━━━━━━━━━━┓
                 ├────▶│  /repo-scripts │   ├───▶│  /reviews        │   └──▶┃  /rush         ┃
                 │     └────────────────┘   │    └──────────────────┘       ┗━━━━━━━━━━━━━━━━┛
-                │     ┌────────────────┐   │    ┌──────────────────┐                         
-                ├────▶│  /services     │   └───▶│  /scripts        │                         
-                │     └────────────────┘        └──────────────────┘                         
-                │     ┌────────────────┐                                                     
-                ├────▶│  /tools        │                                                     
-                │     └────────────────┘                                                     
-                │     ┌────────────────┐                                                     
-                ├────▶│  /web-configs  │                                                     
-                │     └────────────────┘                                                     
-                │     ┌────────────────┐                                                     
-                ├────▶│  DockerFile    │                                                     
-                │     └────────────────┘                                                     
-                │     ┌────────────────┐                                                     
-                ├────▶│  firebase.json │                                                     
-                │     └────────────────┘                                                     
-                │     ┏━━━━━━━━━━━━━━━━┓                                                     
-                └────▶┃  rush.json     ┃                                                     
-                      ┗━━━━━━━━━━━━━━━━┛                                                     
-```                                                                                          
-
+                │     ┌────────────────┐   │    ┌──────────────────┐
+                ├────▶│  /services     │   └───▶│  /scripts        │
+                │     └────────────────┘        └──────────────────┘
+                │     ┌────────────────┐
+                ├────▶│  /tools        │
+                │     └────────────────┘
+                │     ┌────────────────┐
+                ├────▶│  /web-configs  │
+                │     └────────────────┘
+                │     ┌────────────────┐
+                ├────▶│  DockerFile    │
+                │     └────────────────┘
+                │     ┌────────────────┐
+                ├────▶│  firebase.json │
+                │     └────────────────┘
+                │     ┏━━━━━━━━━━━━━━━━┓
+                └────▶┃  rush.json     ┃
+                      ┗━━━━━━━━━━━━━━━━┛
+```
 
 ### Configuration Files
 
-| File(s)                                  | What it does                    |
-| :--------------------------------------- | :------------------------------ |
-| rush.json                                | The main configuration file for Rush |
-| common/changes/...                       | Storage for the `rush change` command |
-| common/config/rush/.npmrc                | If you need custom settings for "npm install" (e.g. NPM registry mappings), put them in this file.  Rush will copy this file into the **common/temp/** folder. |
-| common/config/rush/shrinkwrap.yaml | The shrinkwrap file when your package manager is PNPM. |
-| common/config/rush/command-line.json  | Used to define custom commands |
-| common/config/rush/browser-approved-packages.json   | Used by the **approvedPackagesPolicy** setting from rush.json |
-| common/config/rush/nonbrowser-approved-packages.json   | Used by the **approvedPackagesPolicy** setting from rush.json |
-| common/config/rush/common-versions.json  | Used to specify versions that affect all projects in a repo. |
-| common/config/rush/version-policies.json  | Controls how `rush publish` works. |
-
+| File(s)                                              | What it does                                                                                                                                                  |
+| :--------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| rush.json                                            | The main configuration file for Rush                                                                                                                          |
+| common/changes/...                                   | Storage for the `rush change` command                                                                                                                         |
+| common/config/rush/.npmrc                            | If you need custom settings for "npm install" (e.g. NPM registry mappings), put them in this file. Rush will copy this file into the **common/temp/** folder. |
+| common/config/rush/shrinkwrap.yaml                   | The shrinkwrap file when your package manager is PNPM.                                                                                                        |
+| common/config/rush/command-line.json                 | Used to define custom commands                                                                                                                                |
+| common/config/rush/browser-approved-packages.json    | Used by the **approvedPackagesPolicy** setting from rush.json                                                                                                 |
+| common/config/rush/nonbrowser-approved-packages.json | Used by the **approvedPackagesPolicy** setting from rush.json                                                                                                 |
+| common/config/rush/common-versions.json              | Used to specify versions that affect all projects in a repo.                                                                                                  |
+| common/config/rush/version-policies.json             | Controls how `rush publish` works.                                                                                                                            |
 
 ## Rush Commands
 
@@ -105,7 +104,7 @@ $ rushx start
 | build                | Build all projects that haven't been built, or have changed since they were last built.                                       |
 | rebuild              | Clean and rebuild the entire set of projects.                                                                                 |
 
-### Custom Commands 
+### Custom Commands
 
 | command     | What it does                                                                               |
 | :---------- | :----------------------------------------------------------------------------------------- |
@@ -116,5 +115,3 @@ $ rushx start
 | prettier    | Used by the pre-commit Git hook. This command invokes Prettier to reformat staged changes. |
 | docs        | Builds the docs                                                                            |
 | readme      | Updates README.md                                                                          |
-
-
