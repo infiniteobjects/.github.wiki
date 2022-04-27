@@ -1,13 +1,4 @@
-# BASE
 
-
-- [ ] Add User from proxy-app to models
-- [ ] Add ArtistRegistry from proxy-app models
-- [ ] Make nft-qrcodes repo to use the models from stack
-- [ ] Move UI npm packages to stack by deleting them from their repos and archive the repo.
-- [ ] Deploy functions without deploying packages
-
-## As a table
 
 | Item                                     | Priority | Reason                                                   | Affected                | Pivotal    | Difficulty | Note                                                                                 |
 | :--------------------------------------- | :------- | :------------------------------------------------------- | :---------------------- | :--------- | :--------- | :----------------------------------------------------------------------------------- |
@@ -32,4 +23,14 @@
 | Add <io-form> that works with shadow-dom | NORMAL   | Whatever solution to <io-input> will require some wiring | ui                      | #181450361 |            | Needs updated <io-input/>                                                            |
 | Make logger to output GSC levels         | LOW      | Better logs = easy debug                                 | core-library            | #182017620 |            | Is easy to change the levels but the pretty formatter is made for the default levels |
 
-| | | | | | | |
+
+
+
+### Missing Description
+
+
+- [ ] Add User from proxy-app to models
+- [ ] Add ArtistRegistry from proxy-app models
+- [ ] Make nft-qrcodes repo to use the models from stack
+- [ ] Move UI npm packages to stack by deleting them from their repos and archive the repo.
+- [ ] Deploy functions without deploying packages
