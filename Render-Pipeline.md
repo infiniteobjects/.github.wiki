@@ -1,0 +1,10 @@
+- Cloud Scheduler & what it checks for
+- Various libraries that are involved, what they do, and where they're defined
+  - stack/libraries/render-worker
+  - stack/libraries/render-video*
+  - https://github.com/infiniteobjects/stack/tree/main/libraries
+- Link to Figma
+  - https://www.figma.com/file/LP5anxXZkKefdsUKzuEhRg/Render-Pipeline
+- Lots of info in repo readme
+  - https://github.com/infiniteobjects/render-pipeline
+  - Copy this into wiki page? Is it still up to date?
