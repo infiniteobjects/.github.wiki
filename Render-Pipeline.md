@@ -1,13 +1,36 @@
-## Overview
-![Render Pipeline Diagram](img/render-pipeline.jpg)
+## System Design
+
+<img width="659" alt="system" src="https://user-images.githubusercontent.com/2084868/166718614-2ceb070a-612a-42a3-9445-c8d1aae35887.png">
+
+The render pipeline uses several managed services to implement an _asynchronous stateful jobs pattern_, a variation of Google's [long-running-operation API contract](https://github.com/googleapis/googleapis/tree/master/google/longrunning).
+
+Some benefits of this approach are:
+
+- The `Caller` does not need to wait for the work to be complete.
+- The distributed nature of the system allows for adding resources without downtime.
+- A centralized entry point (`API`) reduces the need for complex authentication schemas.
+- `Workers` are language agnostic.
+- `Workers` can run on the cloud or locally on specialized machines.
+
+
+## Implentation Details
+
+<img width="827" alt="architecture" src="https://user-images.githubusercontent.com/2084868/166719401-f654eb49-2544-4b2a-a160-aada777a8495.png">
+
 [View diagram on Figma](https://www.figma.com/file/LP5anxXZkKefdsUKzuEhRg/Render-Pipeline)
 
-### Cloud Scheduler
-Runs on x schedule. It checks for these these thing:
-1. Failed renders
-2. Stalled renders
-3. New orders
-4. Is there a fourth type?
+### Cloud Functions
+They are trigger by webhooks or `cloud scheduller`
+
+#### Webhook Triggers
+
+- Shopify: `order/new`
+
+#### Cloud Scheduller
+
+- Failed renders: Every 3H
+- Stalled renders: Every $h
+- New orders: Every 12H
 
 Defined in infrastructure repo:
 - https://github.com/infiniteobjects/infrastructue/blob/d8d20ebdb170bd5efb3d1c7316f840b6fcc56ea4/modules/render_pipeline/main.tf#L41
@@ -17,7 +40,3 @@ What they do, and where they're defined
 https://github.com/infiniteobjects/stack/tree/main/libraries
   - stack/libraries/render-worker
   - stack/libraries/render-video*
-
-- Lots of info in repo readme
-  - https://github.com/infiniteobjects/render-pipeline
-  - Copy this into wiki page? Is it still up to date?
