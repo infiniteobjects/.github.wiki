@@ -1,5 +1,5 @@
 ## Overview
-![Render Pipeline Diagram](../img/render-pipeline.jpg)
+![Render Pipeline Diagram](img/render-pipeline.jpg)
 [View diagram on Figma](https://www.figma.com/file/LP5anxXZkKefdsUKzuEhRg/Render-Pipeline)
 
 ### Cloud Scheduler
