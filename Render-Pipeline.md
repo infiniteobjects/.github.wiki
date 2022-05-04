@@ -38,6 +38,7 @@ interface Job {
   task: { [x: string]: any; webhook: string | null } // Placeholder, Omitted on response
   // Maybe add more metadata like ip ,
 }
+```
 
 ## Implentation Details
 
@@ -46,13 +47,13 @@ interface Job {
 [View diagram on Figma](https://www.figma.com/file/LP5anxXZkKefdsUKzuEhRg/Render-Pipeline)
 
 ### Cloud Functions
-They are trigger by webhooks or `cloud scheduller`
+They are triggered by webhooks or `Cloud Scheduler`
 
 #### Webhook Triggers
 
 - Shopify: `order/new`
 
-#### Cloud Scheduller
+#### Cloud Scheduler
 
 - Failed renders: Every 3H
 - Stalled renders: Every $h
