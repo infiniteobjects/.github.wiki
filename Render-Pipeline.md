@@ -44,6 +44,11 @@ interface Job {
 
 <img width="827" alt="architecture" src="https://user-images.githubusercontent.com/2084868/166719401-f654eb49-2544-4b2a-a160-aada777a8495.png">
 
+
+## Render Type: `asset-render`
+
+![Render Pipeline Diagram](img/render-pipeline.jpg)
+
 [View diagram on Figma](https://www.figma.com/file/LP5anxXZkKefdsUKzuEhRg/Render-Pipeline)
 
 ### Cloud Functions
