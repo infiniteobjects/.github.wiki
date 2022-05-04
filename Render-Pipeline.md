@@ -61,7 +61,7 @@ They are triggered by webhooks or `Cloud Scheduler`
 #### Cloud Scheduler
 
 - Failed renders: Every 3H
-- Stalled renders: Every $h
+- Stalled renders: Every 4h
 - New orders: Every 12H
 
 Defined in infrastructure repo:
