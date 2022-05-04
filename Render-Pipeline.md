@@ -13,6 +13,32 @@ Some benefits of this approach are:
 - `Workers` can run on the cloud or locally on specialized machines.
 
 
+### Job Definition
+
+<!-- Taken from `./TBA` -->
+
+```ts
+type JobType = 'test' | 'web-optimize' | 'flash-render' | 'asset-render'
+
+enum JobState {
+  Created,
+  Running,
+  Completed,
+  Failed,
+}
+
+interface Job {
+  id: string
+  type: JobType
+  createdTime: Date
+  doneTime: Date
+  done: boolean
+  result: string
+  state: JobState
+  task: { [x: string]: any; webhook: string | null } // Placeholder, Omitted on response
+  // Maybe add more metadata like ip ,
+}
+
 ## Implentation Details
 
 <img width="827" alt="architecture" src="https://user-images.githubusercontent.com/2084868/166719401-f654eb49-2544-4b2a-a160-aada777a8495.png">
