@@ -1,5 +1,3 @@
-# Storybook Setup
-
 This document describes a mechanism to use Storybook with Stencil.
 
 ## Background
@@ -56,4 +54,3 @@ We need to add the following scripts:
 ### Storybook
 
 THe `Storybook` configuration lives on the `.storybook` directory, in order to make `Storybook` render our stories the following changes are needed.
-
